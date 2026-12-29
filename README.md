@@ -96,13 +96,17 @@ und lässt das Gerät sie einlesen. Es gibt zwei Dateien:
 | `vmdesk-config.txt` | Proxmox, Windows, WLAN, Admin-PIN | nötig |
 | `vmdesk-config-admin.txt` | zweiter Proxmox-Token für die VM-Steuerung (Snapshot, Sicherung, hart ausschalten) | freiwillig |
 
-In den Beispielen steht `100` für die Nummer deiner VM und `pve` für den Namen deines Proxmox-Knotens. Beides
-ersetzen.
+> [!TIP]
+> In den Beispielen unten steht $\textcolor{orange}{\texttt{100}}$ für die Nummer deiner VM und
+> $\textcolor{teal}{\texttt{pve}}$ für den Namen deines Proxmox-Knotens. Beide vor dem Ausführen durch deine eigenen
+> Werte ersetzen.
 
 ### A. Proxmox: Benutzer und Token für das Gerät
 
 Das Gerät bekommt einen eigenen Benutzer mit einem eigenen API-Token, der nur diese eine VM starten, herunterfahren und
-abfragen darf. In der Proxmox-Oberfläche den Knoten wählen, **Shell** öffnen und nacheinander ausführen:
+abfragen darf. In der Proxmox-Oberfläche den Knoten wählen, **Shell** öffnen und nacheinander ausführen (ersetze
+$\textcolor{orange}{\texttt{100}}$ und $\textcolor{teal}{\texttt{pve}}$ in den Befehlen weiter unten durch deine
+eigenen Werte):
 
 ```bash
 pveum role add VMDeskClient --privs "VM.PowerMgmt VM.Audit Sys.Audit"
@@ -144,7 +148,8 @@ pveum acl modify /storage/local-lvm --tokens 'vmdesk@pve!client' --roles VMDeskC
 
 Nur nötig, wenn du am Gerät Snapshots und Sicherungen auslösen oder die VM hart ausschalten willst. Ein zweiter
 Benutzer, damit der Token aus Abschnitt A klein bleibt. `local` steht für den Speicher, auf dem die Sicherungen landen
-sollen (`pvesm status --content backup` zeigt, welche dafür taugen):
+sollen (`pvesm status --content backup` zeigt, welche dafür taugen). Auch hier wieder
+$\textcolor{orange}{\texttt{100}}$ und $\textcolor{teal}{\texttt{pve}}$ ersetzen:
 
 ```bash
 pveum role add VMDeskAdmin --privs "VM.PowerMgmt VM.Audit VM.Snapshot VM.Backup Datastore.AllocateSpace Datastore.Audit Sys.Audit"
@@ -192,7 +197,9 @@ Das Gerät prüft das Zertifikat immer. Zwei Fälle:
 
 Mit dem Windows-Editor anlegen und als UTF-8 speichern (Standard). Je Zeile ein `SCHLÜSSEL=Wert`, ohne
 Anführungszeichen; Zeilen mit `#` sind Kommentare. Windows blendet Endungen aus, die Datei darf nicht
-`vmdesk-config.txt.txt` heißen.
+`vmdesk-config.txt.txt` heißen. `PROXMOX_NODE` und `PROXMOX_VMID` unten sind wieder nur Beispiele
+($\textcolor{teal}{\texttt{pve}}$ und $\textcolor{orange}{\texttt{100}}$) – mit den eigenen Werten aus Abschnitt A
+füllen.
 
 ```ini
 # Proxmox
